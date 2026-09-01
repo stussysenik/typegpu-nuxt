@@ -1,109 +1,93 @@
-# TypeGPU Studio — Universal Creation Engine
+# TypeGPU Store — GPU-Native App Generation Engine
 
-> **A proof-of-concept demo showing how natural language prompts can compile into GPU-native rendering — no DOM, no heavy frameworks, just intent → pixels.**
-
----
-
-## What Is This?
-
-TypeGPU Studio is a Nuxt 4 SPA that simulates a **prompt-to-render pipeline**. You type a natural language description ("Create a dashboard with 4 stat cards"), and the system simulates compiling that intent through a GPU rendering pipeline — showing real-time stats like FPS, node count, draw calls, and buffer usage.
-
-It's a **visual proof-of-concept** for the idea that creation tools (v0, Lovable, etc.) could be powered by a universal GPU rendering engine instead of the DOM. The actual rendering here uses Canvas2D to simulate what a real WebGPU instanced pipeline would produce.
+> **Generate GPU-native apps from natural language prompts. AI-powered, WebGPU-rendered, zero DOM.**
 
 ---
 
-## The Demo
+## The Premise
 
-### Scenes
-The studio includes 5 pre-built scenes that demonstrate different rendering workloads:
+What if creation tools (v0, Lovable, Bolt) rendered to the GPU instead of the DOM?
 
-| Scene | Nodes | Description |
-|-------|-------|-------------|
-| **Stress Test** | 30,000 | Grid of instanced colored nodes — single draw call |
-| **Scatter** | 8,000 | Data points with SDF-like rounded rendering |
-| **Dashboard** | ~120 | Analytics UI — panels, bar charts, sparklines |
-| **Data Grid** | 18,000 | Spreadsheet cells — virtualized rendering |
-| **Generated App** | ~80 | AI-generated mobile UI mockup |
+TypeGPU Store proves that the fastest path to GPU-native apps is **prompt → scene graph → instanced draw call → pixels**. No HTML. No CSS. No layout thrash. Just a typed node buffer uploaded to the GPU and rendered in a single pass.
 
-### Features
-- **Prompt Console** — Type or click example prompts to "compile" scenes
-- **Real-time Stats HUD** — FPS, frame time, node count, visible nodes, draw calls, buffer usage, zoom
-- **Pipeline Visualization** — Animated Intent → IR → AST → GPU Buffer → Pixels flow
-- **Interactive Canvas** — Drag to pan, scroll to zoom, double-click to reset
-- **Scene Switcher** — Tab between different rendering workloads
-- **Animated Hero Landing** — Particle network background with staggered reveal
+**64 bytes per node. 1 draw call. 120+ FPS. Sub-10MB binaries.**
+
+---
+
+## The Mission
+
+Make GPU-native app creation as fast as describing what you want. We're experimenting with:
+
+1. **AI → Scene Graph** — Natural language compiles to a typed node buffer via LongCat API
+2. **Refactoring UI Principles** — 10 design skills baked into generation (hierarchy, spacing, color, typography)
+3. **No AI Slop** — Every pixel intentional. Systematic spacing. Restrained color. No template vibes.
+4. **Daybrush Interaction Layer** — Moveable, Ruler, Guides, Selecto for editing generated scenes
+5. **TypeGPU Rendering** — Instanced quad pipeline with SDF-like rendering on Canvas2D (WebGPU in production)
+
+---
+
+## How It Works
+
+```
+Prompt → LongCat API → Scene JSON → Node Buffer → GPU → Pixels
+  ↓          ↓             ↓           ↓         ↓      ↓
+"Design   System      Typed array   64B/node   Instanced  Canvas20
+a chat    prompt with  of nodes      Uploaded   quad draw  display"
+app"      Refactoring with x,y,w,h  to GPU     call
+          UI skills    color,zIndex
+```
+
+### Generation Pipeline
+
+1. **Parse Intent** — Extract what the user wants to build
+2. **Generate Scene** — LongCat API produces a TypeGPU scene definition (JSON)
+3. **Compile AST** — Validate and normalize the scene graph
+4. **Serialize Buffer** — Convert to 64-byte-per-node instance buffer
+5. **Upload & Draw** — Single instanced draw call renders the entire scene
 
 ---
 
 ## Tech Stack
 
-- **Nuxt 4** — Vue 3 meta-framework (SPA mode, SSR disabled)
-- **Vue 3 Composition API** — `<script setup lang="ts">` throughout
-- **TypeScript** — Fully typed composables and components
-- **Canvas2D** — Simulates WebGPU instanced rendering (proof-of-concept)
-- **CSS Custom Properties** — Design tokens for spacing, radius, colors, typography
-- **Inter + JetBrains Mono** — Font pair for UI and code
+| Layer | Technology | Purpose |
+|-------|-----------|---------|
+| **Framework** | Nuxt 4 + Vue 3 | SPA shell, routing, state |
+| **Generation** | LongCat API (LongCat-2.0) | AI → scene graph |
+| **Rendering** | Canvas2D (WebGPU in prod) | Instanced quad pipeline |
+| **Interaction** | vue3-moveable | Drag, resize, rotate, scale |
+| **Measurement** | @scena/ruler | Canvas rulers |
+| **Alignment** | @scena/guides | Drag guide lines |
+| **Selection** | selecto | Multi-select elements |
+| **Animation** | scenejs | Timeline-based animations |
+| **Design System** | CSS Custom Properties | Tokens for spacing, color, type |
+| **Design Skills** | Refactoring UI Plugin | 10 atomic UI skills as constraints |
+| **Quality** | No AI Slop | Anti-pattern detection for UI |
 
 ---
 
-## How It Was Built
+## Design Principles
 
-### The Concept
+### From Refactoring UI (10 Skills)
+1. Visual Hierarchy — One element dominates, rest is quiet
+2. Typography Scale — Limited sizes, weight for hierarchy
+3. Color System — 8-10 greys, one accent, used sparingly
+4. Spacing — Systematic scale (4-64), more around groups than within
+5. Button Hierarchy — Primary/secondary/tertiary distinction
+6. Eliminate Clutter — Whitespace over borders
+7. Empty States — Helpful zero-content states
+8. Shadows — Only when they communicate hierarchy
+9. Color Contrast — WCAG AA compliance
+10. Grouping — Proximity shows relationships
 
-The core idea: **what if creation tools didn't render to the DOM?** What if instead, a prompt was compiled into a typed AST, serialized to a GPU instance buffer, and rendered in a single instanced draw pass?
-
-This demo simulates that pipeline visually. The `useRenderer` composable generates scene graphs (arrays of `NodeInstance` with position, size, color, z-index, animation state), then renders them on a canvas with camera transforms, smooth animations, and real-time performance stats.
-
-### The Prompt Journey
-
-This project was created through an iterative prompt-based design process. Here's how it evolved:
-
-#### Prompt 1: The Seed
-> *"I want to build a demo that shows how a prompt can compile into GPU rendering. Something like v0 or Lovable but the output is a canvas, not DOM. Make it a Nuxt app."*
-
-**Result:** The initial architecture — a Nuxt 4 SPA with a canvas renderer, a prompt console, and a hero landing page.
-
-#### Prompt 2: The Design Language
-> *"Make it dark, industrial, minimalist. Think Face Law — clean, precise, no fluff. Use a design token system with CSS custom properties. Inter for UI, JetBrains Mono for code/stats."*
-
-**Result:** The full design system in `main.css` — CSS custom properties for spacing (`--s-1` through `--s-8`), radius (`--r-1` through `--r-pill`), colors, typography, transitions. The dark industrial aesthetic with accent blue (`#5C7CFF`).
-
-#### Prompt 3: The Rendering Engine
-> *"I need a composable that generates different scene types — a grid stress test, a scatter plot, a dashboard, a data grid. Each node should animate in with a staggered delay. Show real FPS and stats."*
-
-**Result:** `useRenderer.ts` — the core engine with 5 scene generators, smooth camera interpolation, staggered node animations with `easeOutCubic`, and live performance stats.
-
-#### Prompt 4: The Pipeline Visualization
-> *"Add a panel that shows the compilation pipeline — Intent → Compile → Serialize → Upload → Draw. Animate through the stages. Show buffer info and architecture notes."*
-
-**Result:** `PipelinePanel.vue` — animated stage indicator, buffer size calculations, and an architecture note explaining the NDJSON pipe → GPU buffer → single draw pass flow.
-
-#### Prompt 5: The Prompt Console
-> *"The left panel should be a prompt console. User types something, it simulates the compilation steps with animated messages — parsing intent, building AST, serializing, uploading buffer. Include clickable example prompts."*
-
-**Result:** `PromptConsole.vue` — chat-like message history, simulated compilation steps with delays, example prompt buttons, Enter-to-send, generating indicator.
-
-#### Prompt 6: Polish & Hero
-> *"The hero section needs to be impressive. Particle network background, gradient orbs, staggered text reveal, stats strip showing 4.3MB binary, 300+ FPS, 100K nodes, 1 draw call."*
-
-**Result:** `HeroSection.vue` — canvas particle system with connection lines, floating gradient orbs, staggered reveal animations, stats strip, dual CTA buttons.
-
-#### Prompt 7: Interaction
-> *"Make the canvas interactive — drag to pan, scroll to zoom, double-click to reset. Add zoom controls in the corner. Show interaction hints."*
-
-**Result:** `GpuCanvas.vue` — full mouse interaction, zoom controls, camera reset, interaction hint overlay.
-
-### Key Design Decisions
-
-1. **Canvas2D over WebGPU** — The real TypeGPU engine uses WebGPU, but this demo uses Canvas2D to prove the visual concept without requiring WebGPU support. The node buffer structure (64 bytes per node) mirrors what a real instanced pipeline would use.
-
-2. **Simulated compilation** — The prompt console doesn't actually compile anything. It simulates the pipeline stages with timed messages. This is intentional — it's a UX demo, not a working compiler.
-
-3. **Single draw call philosophy** — The stats always show "1 draw call" to reinforce the core message: all nodes rendered in one instanced pass.
-
-4. **Animation as proof** — Staggered node animations with `easeOutCubic` demonstrate that even complex scenes can animate smoothly at 60+ FPS.
-
-5. **No external UI library** — Everything is hand-crafted Vue components with CSS custom properties. No Tailwind, no component library. This keeps the bundle tiny and demonstrates the "sub-10MB binary" claim.
+### From No AI Slop (Visual Translation)
+- No superficial decoration — every element serves a function
+- No robotic rhythm — vary spacing and sizes
+- No throat-clearing — lead with content
+- No fake depth — shadows only when meaningful
+- Be concrete — realistic data, not placeholders
+- No importance puffery — most content should be quiet
+- Format follows content — no decorative gimmicks
+- No template syndrome — structure matches purpose
 
 ---
 
@@ -112,24 +96,29 @@ This project was created through an iterative prompt-based design process. Here'
 ```
 typegpu-nuxt/
 ├── app/
-│   ├── app.vue                    # Entry point — orchestrates hero + studio
+│   ├── app.vue                      # Entry: landing → store
 │   ├── assets/
-│   │   └── main.css               # Design system (tokens, animations, utilities)
+│   │   └── main.css                 # Design tokens + utilities
 │   ├── components/
-│   │   ├── GpuCanvas.vue          # Canvas surface + interaction
-│   │   ├── HeroSection.vue        # Landing page with particles
-│   │   ├── PipelinePanel.vue      # Compilation pipeline visualization
-│   │   ├── PromptConsole.vue      # Left panel — prompt input + history
-│   │   ├── SceneSelector.vue      # Tab-based scene switcher
-│   │   └── StatsOverlay.vue       # Real-time performance HUD
+│   │   ├── GpuCanvas.vue            # Original canvas demo
+│   │   ├── HeroSection.vue          # Original hero
+│   │   ├── PipelinePanel.vue        # Compilation pipeline viz
+│   │   ├── PromptConsole.vue        # Original prompt console
+│   │   ├── SceneSelector.vue        # Scene tabs
+│   │   ├── StatsOverlay.vue         # Performance HUD
+│   │   └── store/
+│   │       ├── StorePromptConsole.vue  # AI generation input
+│   │       ├── StoreGallery.vue        # Generated apps grid
+│   │       └── StoreCanvas.vue         # Canvas + daybrush tools
 │   └── composables/
-│       └── useRenderer.ts         # Core rendering engine + scene generators
-├── nuxt.config.ts                 # Nuxt config (SPA mode, no SSR)
-├── package.json
-├── pnpm-lock.yaml
-├── pnpm-workspace.yaml
-├── tsconfig.json
-└── README.md
+│       ├── useRenderer.ts           # Core rendering engine
+│       ├── useGenerator.ts          # AI generation pipeline
+│       └── useStore.ts              # Generated apps store
+├── server/
+│   └── api/
+│       └── generate.ts              # LongCat API + fallback generator
+├── nuxt.config.ts
+└── package.json
 ```
 
 ---
@@ -137,39 +126,47 @@ typegpu-nuxt/
 ## Running Locally
 
 ```bash
-# Install dependencies
 pnpm install
-
-# Start dev server on http://localhost:3000
-pnpm dev
-
-# Build for production
+pnpm dev          # http://localhost:3000
 pnpm build
-
-# Preview production build
 pnpm preview
 ```
+
+Set your LongCat API key:
+```bash
+export LONGCAT_API_KEY=your_key_here
+```
+
+Without the key, the system falls back to a procedural scene generator that creates themed scenes based on keyword detection.
 
 ---
 
 ## The Bigger Vision
 
-This demo is a **taste** of what a universal creation engine could look like:
+This is a proof-of-concept for **TypeGPU-first app creation**:
 
-- **Prompt → IR → AST → GPU Buffer → Pixels** — a deterministic compilation pipeline
+- **Prompt → IR → AST → GPU Buffer → Pixels** — deterministic compilation
 - **64 bytes per node** — compact, cache-friendly instance data
 - **Single instanced draw call** — regardless of scene complexity
-- **Sub-10MB binaries** — no DOM, no framework runtime in production
-- **120+ FPS** — GPU-native rendering with no layout thrash
+- **Sub-10MB binaries** — no DOM, no framework runtime
+- **120+ FPS** — GPU-native rendering, no layout thrash
+- **Design-quality by default** — AI generation constrained by professional design skills
 
-The real TypeGPU engine (by Valoric) uses WebGPU with SDF fragment dispatch. This demo simulates the visual output using Canvas2D to make the concept accessible without WebGPU support.
-
----
-
-## License
-
-MIT — do whatever you want with this.
+The real TypeGPU engine (by Software Mansion) uses WebGPU with SDF fragment dispatch. This demo simulates the visual output using Canvas2D.
 
 ---
 
-*Built with iterative prompt engineering. Each feature was designed, refined, and polished through targeted prompts — proving that the prompt-to-creation pipeline works even for building the demo itself.* 🔁
+## Libraries & Resources
+
+- [TypeGPU](https://github.com/software-mansion/TypeGPU) — TypeScript WebGPU toolkit
+- [vue3-moveable](https://github.com/daybrush/moveable) — Drag, resize, rotate, scale
+- [@scena/ruler](https://github.com/daybrush/ruler) — Canvas ruler component
+- [@scena/guides](https://github.com/daybrush/guides) — Guide lines
+- [selecto](https://github.com/daybrush/selecto) — Multi-selection
+- [scenejs](https://github.com/daybrush/scenejs) — Timeline animation
+- [Refactoring UI Plugin](https://github.com/gnurio/refactoring-ui-plugin) — 10 design skills for AI
+- [No AI Slop](https://github.com/petergyang/no-ai-slop) — Anti-pattern detection
+
+---
+
+MIT License — do whatever you want with this.

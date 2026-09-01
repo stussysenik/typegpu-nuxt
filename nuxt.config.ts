@@ -1,15 +1,15 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
-  devtools: { enabled: false },
+  devtools: { enabled: true },
   css: ['~/assets/main.css'],
   app: {
     head: {
-      title: 'TypeGPU Studio — Universal Creation Engine',
+      title: 'TypeGPU Store — GPU-Native App Generation',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'TypeGPU compiles your intent into GPU-native rendering. Sub-10MB binaries. 120 FPS. Zero DOM.' },
+        { name: 'description', content: 'Generate GPU-native apps from prompts. AI-powered, WebGPU-rendered, zero DOM. Built with TypeGPU + daybrush.' },
       ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

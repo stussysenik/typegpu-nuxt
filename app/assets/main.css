@@ -2,23 +2,25 @@
 /* Minimalist essentialist design. Dark industrial. Face Law compliant. */
 
 :root {
-  --bg: #0E0E10;
-  --surface: #17171C;
-  --surface-2: #1F1F26;
-  --border: #2C2C35;
-  --border-strong: #3A3A45;
-  --text: #EDEDF0;
-  --text-dim: #9A9AA6;
-  --text-faint: #63636E;
-  --accent: #5C7CFF;
-  --accent-hover: #7192FF;
-  --accent-pressed: #4665E0;
-  --accent-glow: rgba(92, 124, 255, 0.15);
-  --success: #52C41A;
-  --warning: #FAAD14;
-  --danger: #FF5C5C;
-  --purple: #A78BFA;
+  --bg: #F8F8FA;
+  --surface: #FFFFFF;
+  --surface-2: #F0F0F4;
+  --surface-3: #E6E6EC;
+  --border: #DCDCE2;
+  --border-strong: #C8C8D2;
+  --text: #1A1A22;
+  --text-dim: #5A5A68;
+  --text-faint: #888896;
+  --accent: #4B6AE0;
+  --accent-hover: #5C7CFF;
+  --accent-pressed: #3A55C0;
+  --accent-glow: rgba(75, 106, 224, 0.08);
+  --success: #3BA512;
+  --warning: #D4920A;
+  --danger: #D94444;
+  --purple: #8B6CE0;
 
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
 
@@ -122,7 +124,7 @@ input, textarea {
 }
 
 .glass {
-  background: rgba(14, 14, 16, 0.85);
+  background: rgba(248, 248, 250, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -133,21 +135,6 @@ input, textarea {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes fadeOut {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
@@ -155,54 +142,6 @@ input, textarea {
 
 @keyframes spin {
   to { transform: rotate(360deg); }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@keyframes glow {
-  0%, 100% { box-shadow: 0 0 20px var(--accent-glow); }
-  50% { box-shadow: 0 0 40px var(--accent-glow), 0 0 60px rgba(92, 124, 255, 0.05); }
-}
-
-@keyframes scanline {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
-}
-
-@keyframes typewriter {
-  from { width: 0; }
-  to { width: 100%; }
-}
-
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
-}
-
-@keyframes nodeAppear {
-  from { opacity: 0; transform: scale(0.8); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes pipelineFlow {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
-}
-
-@keyframes countUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-in {
-  animation: fadeIn var(--t-slow) ease forwards;
-}
-
-.animate-slide-up {
-  animation: slideUp var(--t-slow) ease forwards;
 }
 
 /* Vue transitions */
